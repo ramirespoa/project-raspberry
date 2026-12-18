@@ -4,7 +4,7 @@
 **Versão:** 3.0  
 **Data:** 2026-12-18  
 **Autor:** Pablo Ramires  
-**Repositório:** https://github.com/ramirespoa/project-raspberry 
+**Repositório:** https://github.com/ramirespoa/project-raspberry  
 **Objetivo:** documento-base para implementar o desafio técnico da Outsera usando Cursor.  
 **Abordagem:** preparação do ambiente e Git, implementação incremental, testes exclusivamente de integração, registro transparente do uso de IA, medidas de segurança aplicáveis a uma PoC e boas práticas de engenharia explicitadas.
 
