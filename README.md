@@ -127,7 +127,3 @@ Especificação: [IMPLEMENTATION_SPEC.md](IMPLEMENTATION_SPEC.md).
 - [x] Headers `X-Content-Type-Options`, `Cache-Control: no-store`, `Referrer-Policy`
 - [x] `composer audit` sem vulnerabilidades conhecidas
 - [x] Laravel Pint aplicado nos arquivos alterados
-
-## Status
-
-Fases 0–4 concluídas. Commits apenas com aprovação explícita do autor.
