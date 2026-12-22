@@ -16,6 +16,8 @@ final class ProducerIntervalCalculator
      */
     public function calculate(): array
     {
+        // Wins grouped by producer and chronological year so consecutive rows
+        // of the same producer are always adjacent previous → following.
         $rows = DB::table('producers')
             ->join('movie_producer', 'producers.id', '=', 'movie_producer.producer_id')
             ->join('movies', 'movies.id', '=', 'movie_producer.movie_id')
@@ -33,54 +35,44 @@ final class ProducerIntervalCalculator
             throw new RuntimeException('Exceeded maximum number of winning associations to process.');
         }
 
-        /** @var array<int, array{producer: string, years: list<int>}> $byProducer */
-        $byProducer = [];
+        $min = [];
+        $max = [];
+        $minInterval = null;
+        $maxInterval = null;
+        $previousProducerId = null;
+        $previousYear = null;
 
         foreach ($rows as $row) {
             $producerId = (int) $row->producer_id;
-            if (! isset($byProducer[$producerId])) {
-                $byProducer[$producerId] = [
+            $year = (int) $row->year;
+
+            if ($previousProducerId === $producerId && $previousYear !== null) {
+                $interval = $year - $previousYear;
+                $pair = [
                     'producer' => (string) $row->producer,
-                    'years' => [],
+                    'interval' => $interval,
+                    'previousWin' => $previousYear,
+                    'followingWin' => $year,
                 ];
+
+                if ($minInterval === null || $interval < $minInterval) {
+                    $minInterval = $interval;
+                    $min = [$pair];
+                } elseif ($interval === $minInterval) {
+                    $min[] = $pair;
+                }
+
+                if ($maxInterval === null || $interval > $maxInterval) {
+                    $maxInterval = $interval;
+                    $max = [$pair];
+                } elseif ($interval === $maxInterval) {
+                    $max[] = $pair;
+                }
             }
-            $byProducer[$producerId]['years'][] = (int) $row->year;
+
+            $previousProducerId = $producerId;
+            $previousYear = $year;
         }
-
-        $intervals = [];
-
-        foreach ($byProducer as $entry) {
-            $years = $entry['years'];
-            sort($years, SORT_NUMERIC);
-
-            $count = count($years);
-            for ($i = 1; $i < $count; $i++) {
-                $previous = $years[$i - 1];
-                $following = $years[$i];
-                $intervals[] = [
-                    'producer' => $entry['producer'],
-                    'interval' => $following - $previous,
-                    'previousWin' => $previous,
-                    'followingWin' => $following,
-                ];
-            }
-        }
-
-        if ($intervals === []) {
-            return ['min' => [], 'max' => []];
-        }
-
-        $minInterval = min(array_column($intervals, 'interval'));
-        $maxInterval = max(array_column($intervals, 'interval'));
-
-        $min = array_values(array_filter(
-            $intervals,
-            static fn (array $item): bool => $item['interval'] === $minInterval,
-        ));
-        $max = array_values(array_filter(
-            $intervals,
-            static fn (array $item): bool => $item['interval'] === $maxInterval,
-        ));
 
         return [
             'min' => $this->sortPairs($min),

@@ -68,3 +68,11 @@ Desenvolvedor executou na máquina local a instalação apt de `php8.3-sqlite3` 
 
 **Commit:** não executado — aguardando aprovação explícita do autor.
 
+### Ajuste pós-revisão Outsera (2026-12-22)
+
+**Pedido do usuário:** documentar o problema, documentar a solução, criar testes que comprovem a resolução; não commitar.
+
+**Retorno recebido:** *"O sistema realiza 6+ loops em código para chegar ao resultado."*
+
+**Ação:** `ProducerIntervalCalculator` passou a calcular `min`/`max` em uma única varredura das vitórias ordenadas. Detalhes em `ai-log/006-ajuste-loops-calculo.md`. Testes em `tests/Feature/ProducerIntervalLoopReductionTest.php`.
+

@@ -36,3 +36,4 @@ Pacotes confirmados (`dpkg -l`): `php8.3-sqlite3` e `php8.3-xml` 8.3.6. PDO `sql
 - Bootstrap via middleware `EnsureAwardDataLoaded` + singleton `AwardDataBootstrapper` (mesmo PDO `:memory:` do request).
 - Endpoint único de leitura; métodos não-GET → 405 (rota só `Route::get`).
 - `Cache-Control: no-store` via middleware; Symfony pode manter também `private`.
+- Cálculo de intervalos em passagem única sobre vitórias ordenadas (ajuste pedido na revisão Outsera; ver `ai-log/006-ajuste-loops-calculo.md`).

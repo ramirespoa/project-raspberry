@@ -11,6 +11,7 @@ Este diretório documenta o uso obrigatório de ferramentas de inteligência art
 | `003-implementation-log.md` | Log incremental de implementação e prompts |
 | `004-test-strategy.md` | Estratégia de testes de integração |
 | `005-test-strategy-rationale.md` | Racional para exclusão de testes unitários |
+| `006-ajuste-loops-calculo.md` | Problema e correção do retorno Outsera (6+ loops no cálculo) |
 
 ## Convenções
 

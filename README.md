@@ -108,9 +108,11 @@ php artisan test
 | `CsvMovieReader` | Parse/validação do CSV |
 | `AwardDataImporter` | Persistência N:N em transação |
 | `AwardDataBootstrapper` | Schema + import idempotente no PDO atual |
-| `ProducerIntervalCalculator` | Intervalos adjacentes e extremos |
+| `ProducerIntervalCalculator` | Intervalos adjacentes e extremos em uma passagem |
 | `ProducerAwardController` | Coordena e devolve JSON |
 | Middlewares | Bootstrap dos dados + headers de segurança |
+
+O cálculo de `min`/`max` percorre as vitórias uma única vez (`ProducerIntervalCalculator`). Problema, solução e testes do ajuste: [ai-log/006-ajuste-loops-calculo.md](ai-log/006-ajuste-loops-calculo.md).
 
 Registro de uso de IA: [ai-log/](ai-log/).  
 Especificação: [IMPLEMENTATION_SPEC.md](IMPLEMENTATION_SPEC.md).
@@ -121,7 +123,7 @@ Especificação: [IMPLEMENTATION_SPEC.md](IMPLEMENTATION_SPEC.md).
 - [x] SQLite `:memory:` sem SGBD externo
 - [x] CSV importado na inicialização do request (middleware)
 - [x] Algoritmo genérico (oráculo oficial: Joel Silver / Matthew Vaughn)
-- [x] Somente testes de integração (`php artisan test` — 28 passed)
+- [x] Somente testes de integração (`php artisan test` — 31 passed)
 - [x] README com instalar / executar / testar
 - [x] `ai-log/` com prompts, decisões e racional de testes
 - [x] Headers `X-Content-Type-Options`, `Cache-Control: no-store`, `Referrer-Policy`

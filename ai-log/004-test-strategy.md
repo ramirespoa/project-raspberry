@@ -23,7 +23,8 @@ O CSV oficial `storage/app/data/Movielist.csv` **não** é alterado pelos testes
 | `ProducerIntervalScenariosTest` | Empates, adjacência, ano zero, acentos, ordem |
 | `CsvImportEndpointTest` | BOM, linha inválida, controle, nome gigante |
 | `ApiSecurityTest` | 405, 404, headers, sem vazamento com debug off |
+| `ProducerIntervalLoopReductionTest` | Regressão do oráculo, empates/adjacência e cálculo em um único loop |
 
 ## Resultado
 
-`php artisan test` → **28 passed**.
+`php artisan test` → **31 passed** (inclui a suíte do ajuste de loops).
